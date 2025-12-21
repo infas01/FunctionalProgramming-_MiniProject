@@ -2,8 +2,8 @@ module Main where
 
 import System.IO (hSetBuffering, stdout, BufferMode(NoBuffering))
 import DataTypes
-import Utils      -- Was Reports.hs
-import IOHandler  -- New module
+import Utils
+import IOHandler
 
 main :: IO ()
 main = do
@@ -23,17 +23,27 @@ mainLoop = do
             printDatabaseStatus testSales testSalesRegionB
             mainLoop
         "2" -> do
-            putStrLn "\n--- GENERATING REPORT ---"
+            putStrLn "\n--- GENERATING REPORT (REGION A) ---"
             putStrLn (generateDailyReport testSales)
             mainLoop
         "3" -> do
+            putStrLn "\n--- GENERATING REPORT (REGION B) ---"
+            putStrLn (generateDailyReport testSalesRegionB)
+            mainLoop
+        "4" -> do
             putStrLn "\n--- PROCESSING PARALLEL DATA ---"
             putStrLn (compareRegions testSales testSalesRegionB)
             mainLoop
-        "4" -> do
+        "5" -> do
             handleSearch testSales
             mainLoop
-        "5" -> do
+        "6" -> do
+            handleAdvancedFeatures testSales
+            mainLoop
+        "7" -> do
+            handleStatistics testSales
+            mainLoop
+        "8" -> do
             putStrLn "Exiting system. Have a nice day!"
             return ()
         _   -> do

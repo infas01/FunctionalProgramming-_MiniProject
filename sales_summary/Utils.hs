@@ -5,11 +5,6 @@ import Processing
 import Control.Parallel (par, pseq)
 import Text.Printf (printf)
 
--- ==========================================
--- 1. FORMATTING UTILITIES (Pure)
--- ==========================================
-
--- Formats the daily report into a string
 generateDailyReport :: [Sale] -> String
 generateDailyReport sales = 
     let 
@@ -38,17 +33,12 @@ formatSale sale =
         cost = lineItemTotal sale
     in printf "%-20s x%2d   $%.2f" name qty cost
 
--- ==========================================
--- 2. PARALLEL PROCESSING UTILITY
--- ==========================================
-
 compareRegions :: [Sale] -> [Sale] -> String
 compareRegions regionASales regionBSales =
     let 
         totalA = totalRevenue regionASales
         totalB = totalRevenue regionBSales
     in 
-        -- Parallelism: Calculate totalB on a spark while totalA runs
         totalB `par` (totalA `pseq` formatComparison totalA totalB)
 
 formatComparison :: Double -> Double -> String
